@@ -1,46 +1,39 @@
-# safrochain-validator
-
-Safrochain Testnet Node Setup (Beginner-Friendly Guide)
+# Safrochain Testnet Node Setup (Beginner-Friendly Guide)
 
 This guide explains how to install and run a Safrochain testnet node on a VPS.
 It is intentionally simple — copy, paste, follow along.
 
 Works on:
-
 Ubuntu 20.04+
-
 Any normal VPS (2GB RAM+, 20GB disk minimum)
 
-SSH terminal access
 
-📌 Requirements
+
+# Requirements
 Requirement	Minimum
 OS	Ubuntu 20.04+
 RAM	2GB (4GB recommended)
 Disk	20GB free (50GB recommended)
 Access	sudo privileges
 Ports	26656, 26657, 1317, 9090
-📁 Testnet Details
+
+## 📁 Testnet Details
 
 Chain ID: safro-testnet-1
-
 Genesis File: https://genesis.safrochain.com/testnet/genesis.json
-
 Main Seed Node:
 2242a526e7841e7e8a551aabc4614e6cd612e7fb@88.99.211.113:26656
-
 Token Unit: usaf
-
 Node Home Directory: $HOME/.safrochain
 
-🚀 Step-by-Step Setup
-2. Install Dependencies
+## 🚀 Step-by-Step Setup
+## 2. Install Dependencies
 ```
 sudo apt update
 sudo apt install -y git make jq build-essential wget curl
 ```
 
-3. Install Go 1.23.9
+## 3. Install Go 1.23.9
 ```
 wget https://go.dev/dl/go1.23.9.linux-amd64.tar.gz
 sudo rm -rf /usr/local/go
@@ -48,7 +41,7 @@ sudo tar -C /usr/local -xzf go1.23.9.linux-amd64.tar.gz
 rm go1.23.9.linux-amd64.tar.gz
 ```
 
-Add Go paths:
+## Add Go paths:
 ```
 export PATH=$PATH:/usr/local/go/bin
 export GOPATH=$HOME/go
@@ -60,12 +53,12 @@ echo 'export GOPATH=$HOME/go' >> $HOME/.bashrc
 source $HOME/.bashrc
 ```
 
-Verify:
+## Verify:
 ```
 go version
 ```
 
-4. Download Safrochain Node & Build
+## 4. Download Safrochain Node & Build
 ```
 git clone https://github.com/Safrochain-Org/safrochain-node.git
 cd safrochain-node
@@ -74,11 +67,12 @@ make install
 cd ..
 ```
 
-Check binary:
-
+## Check binary:
+```
 safrochaind version
+```
 
-5. Initialize the Node
+## 5. Initialize the Node
 ```
 export HOME_NODE=$HOME/.safrochain
 echo 'export HOME_NODE=$HOME/.safrochain' >> ~/.bashrc
@@ -88,13 +82,13 @@ MONIKER="my-safro-node"
 safrochaind init "$MONIKER" --chain-id safro-testnet-1 --home $HOME_NODE
 ```
 
-6. Download Genesis File
+## 6. Download Genesis File
 ```
 curl -L -o $HOME_NODE/config/genesis.json https://genesis.safrochain.com/testnet/genesis.json
 jq . $HOME_NODE/config/genesis.json
 ```
 
-7. Configure app.toml
+## 7. Configure app.toml
 ```
 cat > "$HOME_NODE/config/app.toml" <<EOL
 minimum-gas-prices = "0.001usaf"
@@ -123,14 +117,14 @@ plugin = ""
 stop-node-on-err = true
 EOL
 ```
-8. Configure config.toml
+## 8. Configure config.toml
 
-Find VPS external IP:
+## Find VPS external IP:
 ```
 curl ifconfig.me
 ```
 
-Use it:
+## Use it:
 ```
 EXTERNAL_IP="YOUR_VPS_IP"
 MONIKER="my-safro-node"
@@ -153,7 +147,7 @@ indexer = "kv"
 EOL
 ```
 
-Optional extra peers + disable PEX:
+## Optional extra peers + disable PEX:
 ```
 sed -i -e "s|^seeds *=.*|seeds = \"2242a526e7841e7e8a551aabc4614e6cd612e7fb@88.99.211.113:26656,642dfd491b8bfc0b842c71c01a12ee1122f3dafe@46.62.140.103:26656\"|" \
 -e "s|^persistent_peers *=.*|persistent_peers = \"2242a526e7841e7e8a551aabc4614e6cd612e7fb@88.99.211.113:26656,642dfd491b8bfc0b842c71c01a12ee1122f3dafe@46.62.140.103:26656\"|" \
@@ -168,7 +162,7 @@ node = "tcp://localhost:26657"
 EOL
 ```
 
-10. Open Required Ports
+## 10. Open Required Ports
 ```
 sudo ufw allow 26656/tcp
 sudo ufw allow 26657/tcp
@@ -182,48 +176,47 @@ sudo ufw enable
 sudo ufw status
 ```
 
-11. Start the Node
+## 11. Start the Node
 
-Reset state (recommended):
+## Reset state (recommended):
 ```
 safrochaind tendermint unsafe-reset-all --home $HOME_NODE
 ```
 
-Start:
+## Start:
 ```
 safrochaind start --home $HOME_NODE > $HOME_NODE/safrochaind.log 2>&1 &
 ```
 
-Check logs:
+## Check logs:
 ```
 tail -f $HOME_NODE/safrochaind.log
 ```
 
-12. Check Sync Status
+## 12. Check Sync Status
 ```
 curl http://localhost:26657/status | jq .result.sync_info
 ```
 
-Wait until:
-
+## Wait until:
 "catching_up": false
 
-13. Stop the Node
+## 13. Stop the Node
 ```
 pkill safrochaind
 ```
 
-🧭 Useful Commands
-Check node status
+## 🧭 Useful Commands
+## Check node status
 ```
 curl http://localhost:26657/status
 ```
-View logs
+## View logs
 ```
 tail -f $HOME_NODE/safrochaind.log
 ```
 
-Validator list
+## Validator list
 ```
 safrochaind query staking validators --limit 1000
 ```
