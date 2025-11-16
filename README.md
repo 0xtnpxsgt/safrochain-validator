@@ -1,4 +1,8 @@
 # Safrochain Testnet Node Setup (Beginner-Friendly Guide)
+![Safrochain](https://img.shields.io/badge/Safrochain-Testnet-purple?style=for-the-badge&logo=cosmos)
+![Node](https://img.shields.io/badge/Node-Online-success?style=for-the-badge)
+![Go](https://img.shields.io/badge/Golang-1.23-blue?style=for-the-badge&logo=go)
+![Server](https://img.shields.io/badge/Server-Ubuntu_20.04-orange?style=for-the-badge&logo=ubuntu)
 
 This guide explains how to install and run a Safrochain testnet node on a VPS.
 It is intentionally simple — copy, paste, follow along.
@@ -6,12 +10,6 @@ It is intentionally simple — copy, paste, follow along.
 Works on:
 Ubuntu 20.04+
 Any normal VPS (2GB RAM+, 20GB disk minimum)
-
-![Safrochain](https://img.shields.io/badge/Safrochain-Testnet-purple?style=for-the-badge&logo=cosmos)
-![Node](https://img.shields.io/badge/Node-Online-success?style=for-the-badge)
-![Go](https://img.shields.io/badge/Golang-1.23-blue?style=for-the-badge&logo=go)
-![Server](https://img.shields.io/badge/Server-Ubuntu_20.04-orange?style=for-the-badge&logo=ubuntu)
-
 
 # Requirements
 - Requirement	Minimum
