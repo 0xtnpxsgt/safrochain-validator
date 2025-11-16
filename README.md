@@ -7,24 +7,27 @@ Works on:
 Ubuntu 20.04+
 Any normal VPS (2GB RAM+, 20GB disk minimum)
 
+![Safrochain](https://img.shields.io/badge/Safrochain-Testnet-purple?style=for-the-badge&logo=cosmos)
+![Node](https://img.shields.io/badge/Node-Online-success?style=for-the-badge)
+![Go](https://img.shields.io/badge/Golang-1.23-blue?style=for-the-badge&logo=go)
+![Server](https://img.shields.io/badge/Server-Ubuntu_20.04-orange?style=for-the-badge&logo=ubuntu)
 
 
 # Requirements
-Requirement	Minimum
-OS	Ubuntu 20.04+
-RAM	2GB (4GB recommended)
-Disk	20GB free (50GB recommended)
-Access	sudo privileges
-Ports	26656, 26657, 1317, 9090
+- Requirement	Minimum
+- OS	Ubuntu 20.04+
+- RAM	2GB (4GB recommended)
+- Disk	20GB free (50GB recommended)
+- Access	sudo privileges
+- Ports	26656, 26657, 1317, 9090
 
 ## 📁 Testnet Details
 
-Chain ID: safro-testnet-1
-Genesis File: https://genesis.safrochain.com/testnet/genesis.json
-Main Seed Node:
-2242a526e7841e7e8a551aabc4614e6cd612e7fb@88.99.211.113:26656
-Token Unit: usaf
-Node Home Directory: $HOME/.safrochain
+- Chain ID: safro-testnet-1
+- Genesis File: https://genesis.safrochain.com/testnet/genesis.json
+- Main Seed Node: 2242a526e7841e7e8a551aabc4614e6cd612e7fb@88.99.211.113:26656
+- Token Unit: usaf
+- Node Home Directory: $HOME/.safrochain
 
 ## 🚀 Step-by-Step Setup
 ## 2. Install Dependencies
